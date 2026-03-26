@@ -1,0 +1,3 @@
+data/reviews.json
+*.pyc
+__pycache__/

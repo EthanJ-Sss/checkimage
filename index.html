@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>图片评审工具</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="src/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Image Review Workspace</p>
+          <h1>图片评审工具</h1>
+          <p class="subtitle">数据源固定为 `imageList`。支持多人协作同步，且每位评审人都可以选择正序或倒序浏览。</p>
+        </div>
+        <nav class="topbar-actions">
+          <button class="nav-button" data-view-target="review">评审页</button>
+          <button class="nav-button" data-view-target="results">结果页</button>
+        </nav>
+      </header>
+
+      <main class="main-layout">
+        <aside class="sidebar">
+          <h2>总体进度</h2>
+          <div id="source-status" class="status-banner"></div>
+          <div id="sync-status" class="status-banner"></div>
+          <div id="summary-cards" class="summary-grid"></div>
+        </aside>
+
+        <section class="content-area">
+          <section class="panel" data-view="review">
+            <div id="review-empty" class="empty-state">
+              <h2>没有可评审的数据</h2>
+              <p>当前没有从 `imageList` 解析到有效图片记录，请检查数据源内容。</p>
+            </div>
+
+            <div id="review-content">
+              <div class="panel-head">
+                <div>
+                  <h2>评审页</h2>
+                  <p id="progress-text"></p>
+                </div>
+                <div class="review-meta review-meta-stack">
+                  <div class="toggle-group" aria-label="评审顺序切换">
+                    <button class="toggle-button" data-order="asc">正序</button>
+                    <button class="toggle-button" data-order="desc">倒序</button>
+                  </div>
+                  <span id="record-status" class="meta-pill"></span>
+                  <span id="current-record-meta" class="meta-pill"></span>
+                </div>
+              </div>
+
+              <div class="button-row">
+                <button id="prev-button" class="secondary-button">上一条</button>
+                <button id="next-button" class="secondary-button">下一条</button>
+              </div>
+
+              <div id="current-images" class="image-grid"></div>
+            </div>
+          </section>
+
+          <section class="panel" data-view="results" hidden>
+            <div class="panel-head">
+              <div>
+                <h2>结果页</h2>
+                <p id="results-meta"></p>
+              </div>
+              <div class="search-box">
+                <label class="field-label" for="results-search">搜索链接或编号</label>
+                <input id="results-search" type="search" placeholder="输入编号或部分链接">
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="results-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>characterfull_url</th>
+                    <th>我的完整图</th>
+                    <th>其他人完整图</th>
+                    <th>halfbody_url</th>
+                    <th>我的半身图</th>
+                    <th>其他人半身图</th>
+                    <th>协作状态</th>
+                    <th>参与人数</th>
+                    <th>更新时间</th>
+                  </tr>
+                </thead>
+                <tbody id="results-body"></tbody>
+              </table>
+            </div>
+
+            <div id="results-empty" class="empty-state" hidden>
+              <h2>没有匹配结果</h2>
+              <p>试试清空搜索条件，或先导入数据后再查看结果。</p>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
